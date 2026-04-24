@@ -16,11 +16,11 @@ def add(a: float, b: float):
 
 @app.post("/divide")
 def divide(a: float, b: float):
-    # BUG: no zero check
+    if b == 0:
+        raise HTTPException(status_code=400, detail="Division by zero")
     return {"result": a / b}
 
 
 @app.post("/multiply")
 def multiply(a: float, b: float):
-    # BUG: wrong operation
-    return {"result": a + b}
+    return {"result": a * b}
